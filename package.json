@@ -1,0 +1,5 @@
+{
+  "devDependencies": {
+    "@twigpine/openclaude": "^0.33.0"
+  }
+}

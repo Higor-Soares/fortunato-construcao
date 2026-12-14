@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo — Fortunato Soluções em Vidro e Alumínio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <!-- ==================== TELA DE LOGIN ==================== -->
+    <main id="login-view" class="login-view">
+        <div class="login-card">
+            <div class="login-logo">
+                <img src="images/logo-fortunato-2.png" alt="Logo Fortunato">
+            </div>
+            <div class="login-header">
+                <span class="login-badge">ACESSO RESTRITO</span>
+                <h1>Painel Administrativo</h1>
+                <p>Gerencie obras, galerias de fotos e especificações exibidas no site da Fortunato.</p>
+            </div>
+
+            <form id="login-form" class="login-form" autocomplete="on">
+                <div class="form-group">
+                    <label for="login-email">E-mail</label>
+                    <input type="email" id="login-email" placeholder="admin@fortunato.com.br" required autofocus>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Senha de Acesso</label>
+                    <div class="password-input-wrap">
+                        <input type="password" id="login-password" placeholder="Digite sua senha" required>
+                        <button type="button" id="toggle-login-password" class="icon-toggle-btn"
+                            aria-label="Mostrar ou ocultar senha">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="login-error" class="form-error hidden">E-mail ou senha incorretos.</div>
+
+                <button type="submit" id="btn-login-submit" class="btn btn-primary btn-full">Entrar no Painel</button>
+            </form>
+
+            <div class="login-footer">
+                <a href="index.html" class="back-site-link">← Voltar para o site público</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== PAINEL ADMIN ==================== -->
+    <div id="admin-app" class="admin-app hidden">
+        <!-- Top Header -->
+        <header class="admin-header">
+            <div class="admin-header-inner">
+                <div class="admin-brand">
+                    <a href="index.html" class="admin-brand-link" title="Ir para o site">
+                        <img src="images/logo-fortunato-2.png" alt="Fortunato" class="admin-logo">
+                    </a>
+                    <span class="admin-role-pill">ADMIN</span>
+                    <span id="db-status-pill" class="db-status-pill connecting" title="Status da conexão com o Supabase">
+                        <span class="status-dot"></span>
+                        <span id="db-status-text">Conectando...</span>
+                    </span>
+                </div>
+
+                <nav class="admin-nav" aria-label="Navegação do painel">
+                    <button type="button" class="admin-nav-btn active" data-tab="projects">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                        </svg>
+                        <span>Obras e Projetos</span>
+                    </button>
+                    <button type="button" class="admin-nav-btn" data-tab="gallery">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                        <span>Galeria de Fotos</span>
+                    </button>
+                    <button type="button" class="admin-nav-btn" data-tab="settings">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                        <span>Segurança & Backup</span>
+                    </button>
+                </nav>
+
+                <div class="admin-header-actions">
+                    <a href="index.html" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                        <span>Ver Site</span>
+                    </a>
+                    <button type="button" id="btn-new-project-top" class="btn btn-primary btn-sm">+ Nova Obra</button>
+                    <button type="button" id="btn-logout" class="btn btn-danger-ghost btn-sm" title="Sair do painel">Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <!-- ==================== ABA 1: OBRAS E PROJETOS ==================== -->
+            <section id="tab-projects" class="admin-tab active">
+                <div class="page-head">
+                    <div>
+                        <h1 class="page-title">Gerenciar Obras e Projetos</h1>
+                        <p class="page-subtitle">Adicione novas obras, atualize informações técnicas, gerencie fotos e controle o que aparece no site.</p>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Total de Obras</span>
+                        <strong class="stat-value" id="stat-projects">0</strong>
+                        <span class="stat-meta" id="stat-projects-meta">0 publicadas</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Fotos Cadastradas</span>
+                        <strong class="stat-value" id="stat-photos">0</strong>
+                        <span class="stat-meta">Comprimidas automaticamente</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Categorias em Uso</span>
+                        <strong class="stat-value" id="stat-categories">0</strong>
+                        <span class="stat-meta">Filtros ativos no portfólio</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Banco de Dados</span>
+                        <strong class="stat-value" id="stat-storage">Supabase</strong>
+                        <span class="stat-meta" id="stat-storage-meta">Verificando conexão...</span>
+                    </div>
+                </div>
+
+                <!-- Toolbar -->
+                <div class="toolbar">
+                    <div class="search-box">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="filter-search" placeholder="Buscar por nome da obra, cidade ou descrição...">
+                    </div>
+                    <select id="filter-category" class="select-input" aria-label="Filtrar por categoria">
+                        <option value="all">Todas as categorias</option>
+                    </select>
+                    <select id="filter-status" class="select-input" aria-label="Filtrar por status">
+                        <option value="all">Todos os status</option>
+                        <option value="published">Publicadas</option>
+                        <option value="draft">Rascunhos</option>
+                    </select>
+                    <button type="button" id="btn-new-project-bar" class="btn btn-primary">+ Adicionar Obra</button>
+                </div>
+
+                <!-- Projects List -->
+                <div id="projects-list" class="admin-projects-grid"></div>
+            </section>
+
+            <!-- ==================== ABA 2: GALERIA DE FOTOS ==================== -->
+            <section id="tab-gallery" class="admin-tab">
+                <div class="page-head">
+                    <div>
+                        <h1 class="page-title">Galeria Rápida de Fotos</h1>
+                        <p class="page-subtitle">Envie novas fotos diretamente para uma obra ou remova fotos existentes com rapidez.</p>
+                    </div>
+                </div>
+
+                <!-- Quick Upload Card -->
+                <div class="panel-card quick-upload-card">
+                    <div class="quick-upload-top">
+                        <div class="form-group">
+                            <label for="gallery-target-project">Selecionar Obra de Destino</label>
+                            <select id="gallery-target-project" class="select-input"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="gallery-quick-caption">Legenda padrão (opcional)</label>
+                            <input type="text" id="gallery-quick-caption" placeholder="Ex.: Fachada principal finalizada">
+                        </div>
+                    </div>
+
+                    <div id="gallery-dropzone" class="dropzone">
+                        <input type="file" id="gallery-file-input" accept="image/*" multiple hidden>
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2d8dff" stroke-width="1.8">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p><strong>Clique para escolher fotos</strong> ou arraste e solte aqui</p>
+                        <span>Suporta múltiplos arquivos (JPG, PNG, WEBP) · Redimensionamento automático</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Filter -->
+                <div class="toolbar">
+                    <div class="gallery-filter-group">
+                        <label for="gallery-filter-project">Exibir fotos de:</label>
+                        <select id="gallery-filter-project" class="select-input">
+                            <option value="all">Todas as obras</option>
+                        </select>
+                    </div>
+                    <span class="gallery-count-label" id="gallery-count-label">0 fotos</span>
+                </div>
+
+                <div id="global-gallery-grid" class="global-gallery-grid"></div>
+            </section>
+
+            <!-- ==================== ABA 3: SEGURANÇA & BACKUP ==================== -->
+            <section id="tab-settings" class="admin-tab">
+                <div class="page-head">
+                    <div>
+                        <h1 class="page-title">Segurança e Backup</h1>
+                        <p class="page-subtitle">Altere a senha do painel administrativo e exporte ou restaure seus dados.</p>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+                    <!-- Alterar Senha -->
+                    <div class="panel-card">
+                        <h2 class="card-heading">Alterar Senha do Painel</h2>
+                        <p class="card-desc">A senha protege o acesso à página de administração neste navegador.</p>
+                        <form id="password-form" class="stacked-form">
+                            <div class="form-group">
+                                <label for="current-password">Senha Atual</label>
+                                <input type="password" id="current-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-password">Nova Senha (mínimo 4 caracteres)</label>
+                                <input type="password" id="new-password" minlength="4" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm-password">Confirmar Nova Senha</label>
+                                <input type="password" id="confirm-password" minlength="4" required>
+                            </div>
+                            <div id="password-msg" class="form-feedback hidden"></div>
+                            <button type="submit" class="btn btn-primary">Salvar Nova Senha</button>
+                        </form>
+                    </div>
+
+                    <!-- Backup & Migração -->
+                    <div class="panel-card">
+                        <h2 class="card-heading">Supabase e Backup de Dados</h2>
+                        <p class="card-desc">
+                            As obras, fotos e configurações são sincronizadas com o <strong>Supabase</strong> (PostgreSQL + Storage),
+                            com cache local automático caso fique offline. Você também pode exportar ou restaurar backups em JSON.
+                        </p>
+
+                        <div class="backup-actions">
+                            <button type="button" id="btn-migrate-supabase" class="btn btn-primary">
+                                Enviar Obras e Imagens para o Supabase
+                            </button>
+                            <button type="button" id="btn-sync-supabase" class="btn btn-secondary">
+                                Sincronizar Dados
+                            </button>
+                            <button type="button" id="btn-export-backup" class="btn btn-ghost">
+                                Exportar Backup (.json)
+                            </button>
+                            <label class="btn btn-ghost file-btn-label">
+                                Importar Backup (.json)
+                                <input type="file" id="input-import-backup" accept="application/json,.json" hidden>
+                            </label>
+                        </div>
+
+                        <div id="migrate-progress-wrap" class="migrate-progress-wrap hidden">
+                            <div class="migrate-progress-track">
+                                <div id="migrate-progress-bar" class="migrate-progress-bar" style="width: 0%"></div>
+                            </div>
+                            <span id="migrate-progress-text" class="migrate-progress-text">Preparando envio...</span>
+                        </div>
+
+                        <hr class="card-divider">
+
+                        <div class="danger-zone">
+                            <div>
+                                <h3>Restaurar Obras Padrão</h3>
+                                <p>Substitui todas as alterações atuais pelas 4 obras originais do site.</p>
+                            </div>
+                            <button type="button" id="btn-reset-defaults" class="btn btn-danger-ghost">Restaurar Padrão</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ==================== MODAL EDITOR DE OBRA ==================== -->
+    <div id="project-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-header">
+                <div>
+                    <h2 id="modal-project-title">Nova Obra</h2>
+                    <p class="modal-subtitle">Preencha os detalhes da obra e gerencie sua galeria de fotos.</p>
+                </div>
+                <button type="button" class="modal-close-btn" id="btn-close-modal" aria-label="Fechar">&times;</button>
+            </div>
+
+            <div class="modal-tabs">
+                <button type="button" class="modal-tab-btn active" data-modal-tab="info">1. Informações da Obra</button>
+                <button type="button" class="modal-tab-btn" data-modal-tab="photos">
+                    2. Fotos da Obra <span class="tab-pill" id="modal-photo-count">0</span>
+                </button>
+            </div>
+
+            <form id="project-form" class="modal-body" novalidate>
+                <input type="hidden" id="proj-id">
+
+                <!-- Sub-aba Info -->
+                <div id="modal-panel-info" class="modal-panel active">
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="proj-title">Nome / Título da Obra *</label>
+                            <input type="text" id="proj-title" placeholder="Ex.: Edifício Corporate — Fachada Glazing" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="proj-location">Localização (Cidade / UF) *</label>
+                            <input type="text" id="proj-location" placeholder="Ex.: Sorocaba / SP" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Categorias da Obra</label>
+                        <div id="proj-categories-grid" class="categories-chips"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="proj-description">Descrição da Obra</label>
+                        <textarea id="proj-description" rows="4"
+                            placeholder="Descreva os materiais aplicados, soluções técnicas e diferenciais da obra..."></textarea>
+                    </div>
+
+                    <!-- Especificações Técnicas -->
+                    <div class="form-group">
+                        <div class="section-row-head">
+                            <label>Especificações Técnicas</label>
+                            <button type="button" id="btn-add-spec" class="btn btn-ghost btn-xs">+ Adicionar campo</button>
+                        </div>
+                        <div id="specs-editor-list" class="specs-editor-list"></div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="proj-whatsapp">Mensagem do Botão WhatsApp (opcional)</label>
+                            <input type="text" id="proj-whatsapp"
+                                placeholder="Ex.: Olá! Gostaria de um orçamento similar a esta obra.">
+                        </div>
+                        <div class="form-group">
+                            <label for="proj-published">Visibilidade no Site</label>
+                            <select id="proj-published" class="select-input">
+                                <option value="true">Publicado (visível no site)</option>
+                                <option value="false">Rascunho (oculto no site)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-aba Fotos -->
+                <div id="modal-panel-photos" class="modal-panel">
+                    <div id="modal-dropzone" class="dropzone">
+                        <input type="file" id="modal-file-input" accept="image/*" multiple hidden>
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2d8dff" stroke-width="1.8">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p><strong>Clique para selecionar fotos</strong> ou arraste para cá</p>
+                        <span>Você pode adicionar várias imagens de uma vez · A primeira foto será a capa</span>
+                    </div>
+
+                    <div class="url-add-box">
+                        <input type="url" id="modal-photo-url" placeholder="Ou cole a URL de uma imagem (https://...)">
+                        <input type="text" id="modal-photo-url-caption" placeholder="Legenda da foto (opcional)">
+                        <button type="button" id="btn-add-photo-url" class="btn btn-secondary btn-sm">Adicionar URL</button>
+                    </div>
+
+                    <div id="modal-photos-grid" class="modal-photos-grid"></div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost" id="btn-cancel-modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-project">Salvar Obra</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DE CONFIRMAÇÃO ==================== -->
+    <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-header">
+                <h2 id="confirm-title">Confirmar ação</h2>
+                <button type="button" class="modal-close-btn" id="confirm-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-message" class="confirm-message"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" id="confirm-cancel">Cancelar</button>
+                <button type="button" class="btn btn-danger" id="confirm-ok">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LIGHTBOX ==================== -->
+    <div id="admin-lightbox" class="lightbox-modal">
+        <div class="lightbox-content">
+            <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fechar">&times;</button>
+            <img id="lightbox-img" src="" alt="Visualização ampliada">
+            <div id="lightbox-caption" class="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <!-- ==================== TOASTS ==================== -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="js/admin.js"></script>
+</body>
+
+</html>
