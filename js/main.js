@@ -278,8 +278,44 @@ async function renderDynamicPortfolio() {
     initPortfolioFilters();
 }
 
+function initMobileNav() {
+    const toggleBtn = document.querySelector('.nav-toggle');
+    const navMenu = document.querySelector('.nav-menu');
+    if (!toggleBtn || !navMenu) return;
+
+    const closeMenu = () => {
+        navMenu.classList.remove('open');
+        toggleBtn.classList.remove('active');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+    };
+
+    toggleBtn.addEventListener('click', () => {
+        const isOpen = navMenu.classList.toggle('open');
+        toggleBtn.classList.toggle('active', isOpen);
+        toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('click', (e) => {
+        if (header && !header.contains(e.target)) {
+            closeMenu();
+        }
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 900) {
+            closeMenu();
+        }
+    });
+}
+
 // Interactive Brazil Map & State List Highlights
 function initPublicSite() {
+    initMobileNav();
+
     const stateItems = document.querySelectorAll('.states-list .state-item');
     const statePaths = document.querySelectorAll('.brazil-svg-map .state-path');
 
